@@ -573,6 +573,13 @@ ll_CIR <- function(X, kappa, theta, sigma, Delta) {
             theta = c(kappa, theta, sigma), log = TRUE))
 }
 
+#'*GBM exact log-likelihood on log-returns (Iacus 2008, §3.1.2)*
+ll_GBM <- function(R, mu, sigma, Delta) {
+  R <- na.omit(as.numeric(R))
+  sum(dnorm(R, mean = (mu - 0.5 * sigma^2) * Delta,
+            sd = sigma * sqrt(Delta), log = TRUE))
+}
+
 #########'*-----------AIC / BIC FUNCTION*---
 # AIC (Iacus 2008, §4.1; Iacus and Yoshida 2018, §2.8)
 # BIC (Fuchs 2013, §9.7)
